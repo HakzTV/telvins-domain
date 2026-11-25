@@ -237,7 +237,8 @@
     <div class="chip chip-bl"><i></i><span data-i18n="hero.chip_stack">Full-stack</span></div>
   </div>
 </div>
-        <div class="orbit" aria-label="My values"><div class="wheel" id="wheel"></div></div>
+        <div class="orbit" aria-hidden="true"><div class="wheel" id="wheel"></div></div>
+        <div class="values-controls" id="valuesControls" role="group" aria-label="My values"></div>
         <div class="vcap" id="vcap" aria-live="polite"></div>
         <div class="proof">
           <div><b>30<i>%</i></b><span class="mono" data-i18n="proof.metric1">team productivity gain</span></div>
@@ -616,7 +617,7 @@
         <div>
           <div class="mono">Display · Inter Tight 600 · -5.5% tracking</div>
           <div style="font-size:72px;letter-spacing:-.05em;line-height:1;font-weight:600;margin:8px 0 20px">Aa Build</div>
-          <div class="mono">Body · Inter Tight 400/17 · Labels · JetBrains Mono 500/11 caps</div>
+          <div class="mono">Body · Inter Tight 400/17 · Labels · Inter Tight 500/13</div>
         </div>
       </div>
       <div class="row">
@@ -633,7 +634,7 @@
       </div>
       <div class="row" style="padding-bottom:100px">
         <span class="mono" data-i18n="sys.motion_label">Motion</span>
-        <p style="margin:0;color:#b3b3ba" data-i18n="sys.motion_desc">Ease-out 0.35 to 0.8s. Reveal on scroll, lift on hover, arrow rotates on press. Reduced-motion respected.</p>
+        <p style="margin:0;color:#b3b3ba" data-i18n="sys.motion_desc">Subtle transitions and interactive feedback. Reduced-motion respected.</p>
       </div>
     </div>
   </main>
@@ -650,20 +651,20 @@
             <button class="ct-choice" type="button" data-contact-choice aria-controls="messagePanel" aria-expanded="false">
               <span class="mono" data-i18n="contact.message_choice_label">01 / Start a conversation</span>
               <strong data-i18n="contact.message_choice_title">Send a message</strong>
-              <span class="ct-choice-desc" data-i18n="contact.message_choice_desc">For a project, collaboration, or a question.</span>
+              <span class="ct-choice-desc" data-i18n="contact.message_choice_desc">For a project, consulting, or a hiring opportunity.</span>
               <span class="ct-choice-arrow" aria-hidden="true">↗</span>
             </button>
             <button class="ct-choice ct-choice--featured" type="button" data-contact-choice aria-controls="consultationPanel" aria-expanded="false">
               <span class="mono" data-i18n="contact.booking_choice_label">02 / Get focused advice</span>
               <strong data-i18n="contact.booking_choice_title">Book a consultation</strong>
-              <span class="ct-choice-desc" data-i18n="contact.booking_choice_desc">Get an expert perspective on your next technical decision.</span>
+              <span class="ct-choice-desc" data-i18n="contact.booking_choice_desc">Expert advice for your next technical decision. GHS 500, one-time.</span>
               <span class="ct-choice-arrow" aria-hidden="true">↗</span>
             </button>
           </div>
         </div>
         <section class="ct-path ct-path--consultation" id="consultationPanel" data-contact-panel hidden aria-labelledby="consultationTitle">
             <button class="ct-back" type="button" data-contact-back data-i18n="contact.back_btn">← Back to choices</button>
-            <span class="mono" data-i18n="contact.consultation_label">01 / Focused advice</span>
+            <span class="mono" data-i18n="contact.consultation_label">02 / Focused advice</span>
             <h3 id="consultationTitle" tabindex="-1" data-i18n="contact.consultation_title">Need an expert perspective?</h3>
             <p data-i18n="contact.consultation_desc">Book a focused consultation for cloud architecture, Azure, or your next technical decision.</p>
             <p class="ct-price" data-i18n="contact.consultation_price">GHS 500 <span>· one-time fee</span></p>
@@ -672,22 +673,23 @@
         </section>
         <section class="ct-path ct-path--inquiry" id="messagePanel" data-contact-panel hidden aria-labelledby="messageTitle">
             <button class="ct-back" type="button" data-contact-back data-i18n="contact.back_btn">← Back to choices</button>
-            <span class="mono" data-i18n="contact.project_label">02 / Build together</span>
-            <h3 id="messageTitle" tabindex="-1" data-i18n="contact.project_title">Have a project in mind?</h3>
-            <p data-i18n="contact.project_desc">Tell me what you’re working on. I’ll get back to you to discuss the right next step.</p>
+            <span class="mono" data-i18n="contact.project_label">01 / Project or hiring inquiry</span>
+            <h3 id="messageTitle" tabindex="-1" data-i18n="contact.project_title">Have a project or role in mind?</h3>
+            <p data-i18n="contact.project_desc">Tell me about your project or opportunity. I’ll get back to you to discuss the next step.</p>
             <form id="f" novalidate>
               <label><span class="mono" data-i18n="contact.name_label">Name</span><input id="n" name="name" required></label>
               <label><span class="mono" data-i18n="contact.email_label">Email</span><input id="e" name="email" type="email" required></label>
               <label>
-                <span class="mono" data-i18n="contact.need_label">Project type</span>
+                <span class="mono" data-i18n="contact.need_label">Inquiry type</span>
                 <select id="t" name="interest">
                   <option data-i18n="contact.opt_product">Product engineering</option>
                   <option data-i18n="contact.opt_cloud">Cloud architecture</option>
                   <option data-i18n="contact.opt_training">Training &amp; adoption</option>
+                  <option data-i18n="contact.opt_hiring">Hiring opportunity</option>
                   <option data-i18n="contact.opt_other">Something else</option>
                 </select>
               </label>
-              <label><span class="mono" data-i18n="contact.msg_label">A little about the project</span><textarea id="m" name="message" rows="5" required></textarea></label>
+              <label><span class="mono" data-i18n="contact.msg_label">A little about your inquiry</span><textarea id="m" name="message" rows="5" required></textarea></label>
               <div class="form-status" id="fs" aria-live="polite" hidden></div>
               <button class="btn" id="fsb" type="submit" data-i18n="contact.submit_btn"><b>↗</b>Send message</button>
             </form>

@@ -17,6 +17,11 @@
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   --r: 18px;
   --pill: 999px;
+  --surface-hover: #222226;
+  --surface-hover-end: #161619;
+  --text-soft: #cfcfd4;
+  --accent-soft: rgba(255, 90, 31, .12);
+  --accent-border: rgba(255, 90, 31, .45);
   --ease: cubic-bezier(.2, .7, .2, 1);
   color-scheme: dark;
   box-sizing: border-box;
@@ -48,9 +53,9 @@ a {
 }
 
 .mono {
-  font: 500 11px/1.4 var(--mono);
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  font: 500 13px/1.45 var(--sans);
+  letter-spacing: normal;
+  text-transform: none;
   color: var(--mute);
 }
 

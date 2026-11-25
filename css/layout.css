@@ -31,7 +31,7 @@ nav > * {
   padding: 7px 14px 7px 8px;
   font-weight: 600;
   font-size: 14px;
-  transition: padding .5s var(--ease);
+  transition: none;
 }
 
 .logo i {
@@ -59,7 +59,7 @@ nav > * {
   font-weight: 700;
   letter-spacing: -.06em;
   line-height: 1;
-  transition: width .5s var(--ease), background .5s var(--ease), color .5s var(--ease), font-size .5s var(--ease);
+  transition: background .5s var(--ease), color .5s var(--ease);
 }
 
 .logo .wt {
@@ -83,7 +83,7 @@ nav > * {
   margin-left: -10px;
   background: var(--line);
   opacity: 0;
-  transition: width .5s var(--ease), margin .5s var(--ease), opacity .4s var(--ease);
+  transition: opacity .4s var(--ease);
 }
 
 .logo.c3 {
@@ -244,7 +244,7 @@ nav.top .links {
     overflow: hidden;
     white-space: nowrap;
     opacity: 0;
-    transition: max-width .5s var(--ease), margin .5s var(--ease), opacity .4s var(--ease);
+    transition: opacity .4s var(--ease);
   }
 
   nav.scrolled .logo .nm {

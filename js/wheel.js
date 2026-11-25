@@ -21,6 +21,8 @@
   var vcur = -1,
       cap = document.getElementById('vcap'),
       cards = [],
+      controls = [],
+      controlsEl = document.getElementById('valuesControls'),
       cur = 0,
       offset = 0,
       targetVal = null,
@@ -33,6 +35,7 @@
     vals = getVals();
     var c = vals[v];
     if (!c) return;
+    controls.forEach(function(button, index) { button.setAttribute('aria-pressed', index === v ? 'true' : 'false'); });
     cap.innerHTML = '<span class="mono">' + c[1] + '</span><h3>' + c[0] + '</h3><p>' + c[2] + '</p>';
     cap.classList.remove('vin');
     void cap.offsetWidth;
@@ -68,9 +71,6 @@
         c = vals[v],
         d = document.createElement('div');
     d.className = 'oc';
-    d.setAttribute('role', 'button');
-    d.setAttribute('tabindex', '0');
-    d.setAttribute('aria-label', c[0] + ' - ' + c[1]);
     d.innerHTML = c[0] + '<small>' + c[1] + '</small>';
     d.setAttribute('data-v', v);
     d.setAttribute('data-a', i * 24 - 48);
@@ -81,17 +81,25 @@
         e.stopPropagation();
         selectCard(cardEl);
       });
-      cardEl.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          selectCard(cardEl);
-        }
-      });
     })(d);
 
     wheel.appendChild(d);
     cards.push(d);
   }
+
+  vals.forEach(function(value, index) {
+    if (!controlsEl) return;
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = value[0];
+    button.setAttribute('aria-controls', 'vcap');
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', function() {
+      selectCard(cards.filter(function(card) { return +card.getAttribute('data-v') === index; })[0]);
+    });
+    controlsEl.appendChild(button);
+    controls.push(button);
+  });
 
   function draw() {
     wheel.style.transform = 'rotate(' + cur + 'deg)';
@@ -134,6 +142,8 @@
         d.setAttribute('aria-label', c[0] + ' - ' + c[1]);
       }
     });
+    controls.forEach(function(button, index) { button.textContent = vals[index][0]; });
+    if (controlsEl) controlsEl.setAttribute('aria-label', window.tvI18n.getLanguage() === 'fr' ? 'Mes valeurs' : 'My values');
     if (vcur >= 0) setVal(vcur, true);
   });
 

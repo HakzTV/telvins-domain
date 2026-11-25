@@ -13,7 +13,7 @@
 
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cur = 0;
-  var auto = !still;
+  var auto = false;
   var paused = false;
 
   function esc(s) {
@@ -35,7 +35,7 @@
       }).join('');
       var tr = document.createElement('div');
       tr.className = 'xs-tr' + (k ? ' xs-r' : '');
-      tr.innerHTML = '<div class="xs-tk">' + html + html + '</div>';
+      tr.innerHTML = '<div class="xs-tk">' + html + '</div>';
       rib.appendChild(tr);
     });
   }
