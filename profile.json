@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-11-25",
+  "person": {
+    "name": "Telvin Varfley",
+    "fullName": "Telvin Caesar Varfley",
+    "title": "Software Engineer & Azure Architect",
+    "location": {
+      "city": "Accra",
+      "country": "Ghana",
+      "countryCode": "GH"
+    },
+    "summary": "Cloud-native software engineer and Azure architect based in Accra, Ghana. Builds products that real teams actually adopt — from the first wireframe to production monitoring.",
+    "url": "https://www.telvinvarfley.com/",
+    "github": "https://github.com/HakzTV",
+    "cvUrl": "https://www.telvinvarfley.com/files/Telvin_Caesar_Varfley_CV.pdf",
+    "languages": ["en", "fr"]
+  },
+  "metrics": [
+    { "value": "30%", "label": "team productivity gain" },
+    { "value": "40%", "label": "faster load times" },
+    { "value": "28%", "label": "lower bounce rate" },
+    { "value": "500+", "label": "users trained" },
+    { "value": "9+", "label": "countries delivered" }
+  ],
+  "disciplines": [
+    {
+      "name": "Front-end architecture",
+      "details": "React, TypeScript, SPFx. Fast, accessible, human-centred."
+    },
+    {
+      "name": "Back-end & data",
+      "details": "Azure SQL, PostgreSQL, MongoDB."
+    },
+    {
+      "name": "Cloud & DevOps",
+      "details": "Azure, GCP, Bicep IaC, CI/CD pipelines."
+    },
+    {
+      "name": "SaaS product building",
+      "details": "Multi-tenant, role-based, offline-first."
+    },
+    {
+      "name": "Enablement & delivery",
+      "details": "Bridging technical design and non-technical teams."
+    }
+  ],
+  "projects": [
+    {
+      "id": "wikora",
+      "name": "Wikora",
+      "category": "SaaS",
+      "status": "Live product",
+      "url": "https://www.wikora.online/",
+      "technologies": ["React", "TypeScript", "Vite", "Firebase Auth", "Firestore", "TanStack Query"],
+      "problem": "Organisations keep internal knowledge scattered, unversioned and loosely controlled.",
+      "build": "A multi-tenant knowledge platform with role-based access, organisation-scoped data isolation, invitations and access revocation. Offline-first reads and edits with optimistic updates and automatic sync.",
+      "outcome": "One centralised, versioned source of truth, with domain models designed for analytics and AI-assisted retrieval."
+    },
+    {
+      "id": "wetrack",
+      "name": "WeTrack",
+      "category": "PWA",
+      "status": "First paying client",
+      "url": "https://expensetracker-67f1d.web.app/login",
+      "technologies": ["PWA", "Income & expenses", "Email receipts", "WhatsApp receipts"],
+      "problem": "Keeping income and expenses in order, and getting receipts to customers without friction.",
+      "build": "A progressive web app (PWA) that records income and expenses and sends receipts to customers by email or WhatsApp.",
+      "outcome": "Helps small businesses keep a proper history of money in and money out. Already used by a paying client."
+    },
+    {
+      "id": "wordpress-on-azure",
+      "name": "WordPress on Azure",
+      "category": "Cloud",
+      "status": "Infrastructure as code",
+      "url": "https://github.com/HakzTV/WordPress-on-Azure",
+      "technologies": ["Bicep", "App Service", "MySQL", "Key Vault", "Log Analytics", "GitHub Actions"],
+      "problem": "Production hosting that is repeatable, observable and recoverable.",
+      "build": "Full-stack deployment automated with Bicep, Bash and GitHub Actions: custom domain, DNS, secrets in Key Vault, backups and monitoring.",
+      "outcome": "High-availability hosting with disaster recovery, redeployable from code."
+    },
+    {
+      "id": "client-platforms",
+      "name": "Client platforms",
+      "category": "Enterprise",
+      "status": "eSolutions Consulting",
+      "url": null,
+      "technologies": ["React", "SPFx", "Power Apps", "Power Automate", "Azure DevOps"],
+      "problem": "Enterprise clients across Ghana, Kenya and the Ivory Coast needed reliable tools their teams would actually use.",
+      "build": "Front-end architecture, automation, and CI/CD with Bicep for App Service and Functions. Features owned from wireframe to production monitoring.",
+      "outcome": "30% internal productivity gain and 500+ users trained to adopt new platforms."
+    },
+    {
+      "id": "relaynest",
+      "name": "RelayNest",
+      "category": "Desktop",
+      "status": "Development build",
+      "url": "https://github.com/HakzTV/RelayNest",
+      "technologies": ["Python", "pywebview", "HTML", "CSS", "JavaScript", "Playwright"],
+      "problem": "Transferring folders between computers on a trusted network reliably without re-sending unchanged files or restarting interrupted transfers.",
+      "build": "A desktop app built with Python, pywebview, HTML, CSS, JavaScript, and Playwright for transferring folders on a trusted network — with parallel downloads, repeat transfers that skip equal or newer local files, updates when the source is newer, and resumable downloads when the server supports them.",
+      "outcome": "Currently a development build. Windows packaging has been built, but the packaged app and cross-platform releases still need verification."
+    }
+  ],
+  "certifications": [
+    { "code": "AZ-900", "name": "Azure Fundamentals" },
+    { "code": "AZ-104", "name": "Azure Administrator Associate" },
+    { "code": "AZ-305", "name": "Azure Solutions Architect Expert" },
+    { "code": "AZ-400", "name": "DevOps Engineer Expert" },
+    { "code": "AZ-140", "name": "Azure Virtual Desktop Specialty" }
+  ],
+  "contact": {
+    "automatedSubmissionAllowed": false,
+    "agentGuidance": "Read-only profile. Do not auto-submit the web contact form or initiate payment checkouts. Present the options to the user or draft a message for human review.",
+    "inquiryPage": "https://www.telvinvarfley.com/#contact",
+    "consultation": {
+      "fee": "GHS 500",
+      "type": "one-time",
+      "url": "https://paystack.shop/pay/40f1e5uao4"
+    }
+  }
+}

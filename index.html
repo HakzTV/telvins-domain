@@ -12,7 +12,9 @@
   <meta name="keywords" content="Telvin Varfley, software engineer, Azure architect, cloud-native, front-end, React, TypeScript, Ghana, Accra, SPFx, SharePoint, full-stack">
   <meta name="author" content="Telvin Varfley">
   <meta name="robots" content="index, follow">
- <link rel="canonical" href="https://www.telvinvarfley.com/">
+  <link rel="canonical" href="https://www.telvinvarfley.com/">
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM-friendly site summary">
+  <link rel="alternate" type="application/json" href="/profile.json" title="Machine-readable profile">
 <meta name="google-site-verification" content="USOd-b_Y0l4YYpoeckwVMqjpk_XrKdy4gax-lCnBl_o" />
   <!-- ═══════════════════════════════════════════
        Open Graph — link previews (Facebook, LinkedIn, WhatsApp, Slack…)
@@ -357,6 +359,20 @@
             <div><dt class="mono" data-i18n="work.outcome_label">Outcome</dt><dd data-i18n="work.c4_outcome">30% internal productivity gain and 500+ users trained to adopt new platforms.</dd></div>
           </dl>
         </article>
+
+        <article class="case rv">
+          <div>
+            <span class="mono" data-i18n="work.c5_tag">05 · Desktop · Development build</span>
+            <h2>RelayNest</h2>
+            <div class="chips"><span>Python</span><span>pywebview</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Playwright</span></div>
+            <p style="margin-top:20px"><a class="btn" href="https://github.com/HakzTV/RelayNest" target="_blank" rel="noopener" data-i18n="work.c5_btn"><b>↗</b>View on GitHub</a></p>
+          </div>
+          <dl>
+            <div><dt class="mono" data-i18n="work.problem_label">Problem</dt><dd data-i18n="work.c5_problem">Transferring folders between computers on a trusted network reliably without re-sending unchanged files or restarting interrupted transfers.</dd></div>
+            <div><dt class="mono" data-i18n="work.build_label">Build</dt><dd data-i18n="work.c5_build">A desktop app built with Python, pywebview, HTML, CSS, JavaScript, and Playwright for transferring folders on a trusted network — with parallel downloads, repeat transfers that skip equal or newer local files, updates when the source is newer, and resumable downloads when the server supports them.</dd></div>
+            <div><dt class="mono" data-i18n="work.outcome_label">Outcome</dt><dd data-i18n="work.c5_outcome">Currently a development build. Windows packaging has been built, but the packaged app and cross-platform releases still need verification.</dd></div>
+          </dl>
+        </article>
       </div>
 
       <div class="cta cta-sm rv" style="margin:70px 0 90px">
@@ -676,7 +692,9 @@
             <span class="mono" data-i18n="contact.project_label">01 / Project or hiring inquiry</span>
             <h3 id="messageTitle" tabindex="-1" data-i18n="contact.project_title">Have a project or role in mind?</h3>
             <p data-i18n="contact.project_desc">Tell me about your project or opportunity. I’ll get back to you to discuss the next step.</p>
-            <form id="f" novalidate>
+            <!-- Human-only inquiry form: automated agent submissions are blocked -->
+            <form id="f" data-agent-policy="human-only" novalidate>
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
               <label><span class="mono" data-i18n="contact.name_label">Name</span><input id="n" name="name" required></label>
               <label><span class="mono" data-i18n="contact.email_label">Email</span><input id="e" name="email" type="email" required></label>
               <label>

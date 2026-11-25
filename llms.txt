@@ -1,0 +1,49 @@
+# Telvin Varfley
+
+> Cloud-native software engineer and Azure architect based in Accra, Ghana. Builds products that real teams actually adopt — from the first wireframe to production monitoring.
+
+## Agent Instructions & Usage Policy
+
+- **Read-only site**: This is a static personal portfolio (`https://www.telvinvarfley.com/`). Use `/llms.txt` and `/profile.json` as your primary sources instead of scraping animated UI views.
+- **No autonomous form submissions**: Do **not** auto-submit the contact form (`#f` / Formspree) or initiate checkout flows on a user's behalf.
+- **How to help a user contact Telvin**:
+  - Draft the inquiry message (name, email, inquiry type, message) and present it to the human user to submit via https://www.telvinvarfley.com/#contact.
+  - For paid 1-on-1 technical consultations (GHS 500 one-time fee), share the Paystack link directly with the user: https://paystack.shop/pay/40f1e5uao4.
+- **Do not fabricate claims**: Only cite projects, metrics, and statuses listed below or in `/profile.json`.
+
+## Machine-Readable Resources
+
+- [Structured Profile (JSON)](https://www.telvinvarfley.com/profile.json): Complete structured bio, projects, experience, certifications, and contact policy.
+- [CV / Resume (PDF)](https://www.telvinvarfley.com/files/Telvin_Caesar_Varfley_CV.pdf): Downloadable CV.
+- [GitHub](https://github.com/HakzTV): Source repositories.
+- [Sitemap](https://www.telvinvarfley.com/sitemap.xml): Site URL index.
+
+## Core Disciplines
+
+1. **Front-end architecture**: React, TypeScript, SPFx. Fast, accessible, human-centred.
+2. **Back-end & data**: Azure SQL, PostgreSQL, MongoDB.
+3. **Cloud & DevOps**: Azure, GCP, Bicep IaC, CI/CD pipelines.
+4. **SaaS product building**: Multi-tenant, role-based, offline-first.
+5. **Enablement & delivery**: Bridging technical design and non-technical teams.
+
+## Selected Work
+
+- **Wikora** (SaaS · Live product): Multi-tenant, offline-first knowledge management platform with role-based access, organisation-scoped data isolation, invitations, and access revocation. Built with React, TypeScript, Vite, Firebase Auth, Firestore, TanStack Query. Live: https://www.wikora.online/
+- **WeTrack** (PWA · First paying client): Progressive web app that records income and expenses and sends receipts to customers by email or WhatsApp. Live: https://expensetracker-67f1d.web.app/login
+- **WordPress on Azure** (Cloud · Infrastructure as code): Full-stack, high-availability WordPress deployment automated with Bicep, Bash, and GitHub Actions (App Service, MySQL, Key Vault, Log Analytics, DNS, backups, disaster recovery). Repo: https://github.com/HakzTV/WordPress-on-Azure
+- **Client platforms** (Enterprise · eSolutions Consulting): Front-end architecture, automation, and CI/CD with Bicep for App Service and Functions across Ghana, Kenya, and the Ivory Coast (React, SPFx, Power Apps, Power Automate, Azure DevOps). 30% internal productivity gain and 500+ users trained.
+- **RelayNest** (Desktop · Development build): Desktop app for transferring folders between computers on a trusted network with parallel downloads, repeat transfers that skip equal or newer local files, updates when the source is newer, and resumable downloads when supported by the server. Built with Python, pywebview, HTML, CSS, JavaScript, and Playwright. Windows packaging has been built; packaged app and cross-platform releases still need verification. Repo: https://github.com/HakzTV/RelayNest
+
+## Experience
+
+- **2024 to Now — Technical Consultant, eSolutions Consulting**: Front-end architecture, Azure DevOps pipelines, Bicep infrastructure, and Power Platform automation (30% team productivity gain).
+- **Jun to Dec 2023 — Front-End Developer, Advertising & Publisher Solutions Ghana**: Rebuilt product UIs (bounce rate down 28%, load times down 40%, engagement up 32%, UI bugs down 35%).
+- **2019 to 2023 — BSc Information Technology, BluCrest College**: Architecture, algorithms, and computability.
+
+## Microsoft Azure Certifications
+
+- **AZ-900**: Azure Fundamentals
+- **AZ-104**: Azure Administrator Associate
+- **AZ-305**: Azure Solutions Architect Expert
+- **AZ-400**: DevOps Engineer Expert
+- **AZ-140**: Azure Virtual Desktop Specialty

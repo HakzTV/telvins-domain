@@ -54,6 +54,18 @@
 
   if (!form) return;
 
+  var MIN_SUBMIT_MS = 2500;
+  var COOLDOWN_MS = 30000;
+  var COOLDOWN_KEY = 'tv_contact_last_submit';
+  var formOpenedAt = Date.now();
+
+  // Reset dwell timer whenever the message panel is opened
+  choiceButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      formOpenedAt = Date.now();
+    });
+  });
+
   function showStatus(type, message) {
     status.removeAttribute('hidden');
     status.className = 'form-status form-status--' + type;
@@ -73,8 +85,38 @@
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
 
+    // 1. Honeypot check — silently ignore automated bot fills
+    var honeypot = form.elements['_gotcha'];
+    if (honeypot && honeypot.value.trim() !== '') {
+      return;
+    }
+
+    // 2. Minimum interaction time check — block instant bot submissions
+    if (Date.now() - formOpenedAt < MIN_SUBMIT_MS) {
+      showStatus('error', '✕ Please take a moment to review your message before sending.');
+      return;
+    }
+
+    // 3. Per-session cooldown — prevent rapid repeat submissions
+    try {
+      var lastSubmit = Number(sessionStorage.getItem(COOLDOWN_KEY) || 0);
+      if (lastSubmit && Date.now() - lastSubmit < COOLDOWN_MS) {
+        showStatus('error', '✕ Please wait a few seconds before sending another message.');
+        return;
+      }
+    } catch (_) {}
+
     if (!form.checkValidity()) {
       form.reportValidity();
+      return;
+    }
+
+    // 4. Payload length guard
+    var nameVal = (form.elements['name'] && form.elements['name'].value || '').trim();
+    var emailVal = (form.elements['email'] && form.elements['email'].value || '').trim();
+    var msgVal = (form.elements['message'] && form.elements['message'].value || '').trim();
+    if (!nameVal || nameVal.length > 120 || emailVal.length > 254 || !msgVal || msgVal.length > 5000) {
+      showStatus('error', '✕ Please check your name, email, and message length.');
       return;
     }
 
@@ -90,6 +132,7 @@
     })
     .then(function (res) {
       if (res.ok) {
+        try { sessionStorage.setItem(COOLDOWN_KEY, String(Date.now())); } catch (_) {}
         showStatus('success', '✓ Message sent — I\'ll get back to you shortly.');
         form.reset();
       } else {
